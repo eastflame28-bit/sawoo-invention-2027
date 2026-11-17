@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>사우초 발명교육센터 선발 안내</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@500;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* 레이아웃: 상단 고정 메뉴 + 한 화면에 한 가지 일(확인 → 일정 → 질문 찾기), 흰 카드와 얇은 테두리 */
+:root{
+  --bg:#f4f7fb; --surface:#ffffff; --ink:#17243a; --muted:#4e6076; --line:#d9e3ed;
+  --navy:#132b4d; --blue:#195dc4; --pale:#eaf2ff; --teal:#0c746c; --teal-pale:#e4f4f1;
+  --warn:#8a5200; --warn-pale:#fff3dc; --on-navy:#ffffff; --on-navy-muted:#c9d8ee;
+  --display:"IBM Plex Sans KR","Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif;
+  --body:"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif;
+  --r:14px;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#0e1622; --surface:#16212f; --ink:#e8eef6; --muted:#a3b3c7; --line:#2a3a4e;
+    --navy:#0f2747; --blue:#7fb0ff; --pale:#1b2f4d; --teal:#5fd0c4; --teal-pale:#143532;
+    --warn:#ffcf7a; --warn-pale:#3a2c10; --on-navy:#ffffff; --on-navy-muted:#c9d8ee;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0e1622; --surface:#16212f; --ink:#e8eef6; --muted:#a3b3c7; --line:#2a3a4e;
+  --navy:#0f2747; --blue:#7fb0ff; --pale:#1b2f4d; --teal:#5fd0c4; --teal-pale:#143532;
+  --warn:#ffcf7a; --warn-pale:#3a2c10; --on-navy:#ffffff; --on-navy-muted:#c9d8ee;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.7;word-break:keep-all;overflow-wrap:anywhere}
+a{color:var(--blue)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:6px}
+.skip{position:absolute;left:-999px;top:0;background:var(--surface);padding:10px 14px;z-index:10}
+.skip:focus{left:8px;top:8px}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+header.top{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;gap:12px;padding:14px 0 6px;text-decoration:none;color:var(--ink)}
+.mark{width:40px;height:40px;flex:none;display:block}
+.brand small{display:block;font-size:12px;color:var(--muted);line-height:1.2}
+.brand b{font-family:var(--display);font-size:18px;line-height:1.3}
+nav.menu{display:flex;gap:4px;overflow-x:auto}
+nav.menu a{flex:none;padding:10px 12px;text-decoration:none;color:var(--muted);font-weight:500;font-size:15px;border-bottom:3px solid transparent}
+nav.menu a[aria-current="page"]{color:var(--blue);border-bottom-color:var(--blue);font-weight:700}
+main{padding:24px 0 48px}
+section.view{display:none}
+section.view.on{display:flex;flex-direction:column;gap:20px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.35}
+h1{font-size:30px}
+h2{font-size:21px}
+h3{font-size:17px}
+p{margin:0}
+.lead{color:var(--muted);max-width:40em}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px;display:flex;flex-direction:column;gap:12px}
+.hero{background:linear-gradient(135deg,var(--navy),#1d4f93);color:var(--on-navy);border-radius:var(--r);padding:26px 24px;display:flex;flex-direction:column;gap:10px}
+.hero .eyebrow{font-size:13px;color:var(--on-navy-muted);font-weight:500}
+.hero h1{font-size:26px}
+.hero p{color:var(--on-navy-muted);max-width:38em}
+.hero .now{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:10px;padding:12px 14px;color:#fff}
+.hero .now b{display:block;font-family:var(--display);font-size:18px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-block;padding:10px 16px;border-radius:10px;font-weight:700;text-decoration:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-family:var(--body);font-size:15px;cursor:pointer}
+.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+:root[data-theme="dark"] .btn.primary{color:#0e1622}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn.primary{color:#0e1622}}
+.hero .btn{background:#fff;color:#132b4d;border-color:#fff}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.step{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--line);border-radius:var(--r);padding:16px;display:flex;flex-direction:column;gap:4px}
+.step .date{font-family:var(--display);font-weight:700;font-size:19px;font-variant-numeric:tabular-nums}
+.step .note{color:var(--muted);font-size:14px}
+.step.done{opacity:.65}
+.step.cur{border-top-color:var(--teal)}
+.pill{align-self:flex-start;font-size:12px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--pale);color:var(--blue)}
+.step.cur .pill{background:var(--teal-pale);color:var(--teal)}
+.step.done .pill{background:var(--bg);color:var(--muted)}
+.quick a{text-decoration:none;color:var(--ink)}
+.quick a.card:hover{border-color:var(--blue)}
+.quick .card p{color:var(--muted);font-size:14px}
+.callout{background:var(--teal-pale);border-left:4px solid var(--teal);border-radius:8px;padding:12px 14px}
+.callout.warn{background:var(--warn-pale);border-left-color:var(--warn)}
+.tablebox{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:10px 8px;text-align:left;vertical-align:top}
+th{font-size:13px;color:var(--muted);font-weight:700;white-space:nowrap}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+ul.plain{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:6px}
+fieldset{border:0;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
+legend{font-weight:700;padding:0;margin-bottom:4px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{position:relative;cursor:pointer}
+.opts input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.opts span{display:block;padding:9px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);font-weight:500}
+.opts input:checked + span{background:var(--blue);border-color:var(--blue);color:#fff}
+:root[data-theme="dark"] .opts input:checked + span{color:#0e1622}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .opts input:checked + span{color:#0e1622}}
+.opts input:focus-visible + span{outline:3px solid var(--blue);outline-offset:2px}
+.result{border:2px solid var(--teal);border-radius:var(--r);padding:18px;display:flex;flex-direction:column;gap:8px;background:var(--surface)}
+.result.no{border-color:var(--warn)}
+.choice{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:var(--pale);display:flex;flex-direction:column;gap:2px}.choice b{font-family:var(--display);font-size:18px}.choice span{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+.agree{display:flex;gap:10px;align-items:flex-start;font-weight:500;cursor:pointer}.agree input{width:20px;height:20px;margin-top:4px;flex:none}
+.btn[aria-disabled="true"]{opacity:.5;pointer-events:none}
+.forms{background:var(--surface);border:2px solid var(--blue);border-radius:var(--r);padding:22px 24px;display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center;justify-content:space-between}
+.forms>div{flex:1 1 280px;display:flex;flex-direction:column;gap:6px}
+.forms h2{font-size:24px}
+.bigbtn{flex:none;display:inline-block;background:var(--blue);color:#fff;font-family:var(--display);font-weight:700;font-size:20px;padding:16px 26px;border-radius:12px;text-decoration:none}
+:root[data-theme="dark"] .bigbtn{color:#0e1622}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .bigbtn{color:#0e1622}}
+.result .big{font-family:var(--display);font-weight:700;font-size:22px}
+.search{display:flex;flex-direction:column;gap:6px}
+.search input{font:inherit;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);width:100%}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;font-size:14px;font-weight:500;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.qa{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;display:flex;flex-direction:column;gap:6px}
+.qa h3::before{content:"Q. ";color:var(--blue)}
+.qa .cat{font-size:12px;color:var(--muted);font-weight:700}
+#faqlist{display:flex;flex-direction:column;gap:10px}
+footer{border-top:1px solid var(--line);padding:20px 0 32px;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+@media (max-width:480px){h1{font-size:24px}.hero{padding:20px 18px}.hero h1{font-size:22px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">본문으로 바로가기</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#home">
+      <img class="mark" src="data:image/png;base64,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" alt="" width="40" height="40">
+      <span><small>김포교육지원청 부설</small><b>사우초등학교 발명교육센터</b></span>
+    </a>
+    <nav class="menu" aria-label="주 메뉴">
+      <a href="#home">처음</a>
+      <a href="#check">우리 아이 지원 반</a>
+      <a href="#guide">선발 안내</a>
+      <a href="#faq">자주 묻는 질문</a>
+      <a href="#callback">연락처 남기기</a>
+    </nav>
+  </div>
+</header>
+
+<main id="content" class="wrap">
+
+<!-- 처음 -->
+<section class="view" id="v-home" aria-labelledby="h-home">
+  <div class="hero">
+    <span class="eyebrow">2027학년도 교육대상자 선발 · 모집 105명</span>
+    <h1 id="h-home">2027학년도 학생 선발 안내</h1>
+    <p>지원 자격, 제출 서류, 시험과 발표 일정을 이 페이지에서 확인하실 수 있습니다. 수업 시간 등으로 전화 문의는 연결이 어렵습니다. 이 사이트에서 확인해 주세요.</p>
+  </div>
+
+  <div class="forms">
+    <div>
+      <h2>지원 양식 내려받기</h2>
+      <p>지원서·수험표, 학부모 동의서, 개인정보 수집 및 처리 동의서 양식은 사우초등학교 홈페이지 공지사항에서 내려받을 수 있습니다.</p>
+    </div>
+    <a class="bigbtn" href="https://www.gpoe.kr/sawoo-e/na/ntt/selectNttList.do?bbsId=5832&mi=10381" target="_blank" rel="noopener">양식 받으러 가기 ↗</a>
+  </div>
+
+  <div class="card" style="gap:14px">
+    <h2>주요 선발 일정</h2>
+    <div class="grid" id="steps"></div>
+  </div>
+</section>
+
+<!-- 지원 반 확인 -->
+<section class="view" id="v-check" aria-labelledby="h-check">
+  <h1 id="h-check">우리 아이 지원 반 확인</h1>
+  <p class="lead">두 가지만 골라 주세요. 2027학년도 기준으로 지원할 수 있는 반을 알려드립니다.</p>
+  <form class="card" id="checkForm">
+    <fieldset>
+      <legend>1. 지금(2026학년도) 몇 학년인가요?</legend>
+      <div class="opts" id="gradeOpts">
+        <label><input type="radio" name="grade" id="g3" value="3"><span>초3</span></label>
+        <label><input type="radio" name="grade" id="g4" value="4"><span>초4</span></label>
+        <label><input type="radio" name="grade" id="g5" value="5"><span>초5</span></label>
+        <label><input type="radio" name="grade" id="g6" value="6"><span>초6</span></label>
+        <label><input type="radio" name="grade" id="g7" value="7"><span>중1 이상</span></label>
+      </div>
+    </fieldset>
+    <fieldset id="doneSet">
+      <legend>2. 2026학년도 사우초 발명교육센터 수업을 수료했나요?</legend>
+      <p id="doneNote" class="lead" style="font-size:14px" hidden>초3은 초급반만 지원할 수 있어 이 질문은 고르지 않아도 됩니다.</p>
+      <div class="opts">
+        <label><input type="radio" name="done" id="d0" value="none" checked><span>아니요 (처음 지원)</span></label>
+        <label><input type="radio" name="done" id="d1" value="basic"><span>초급반 수료</span></label>
+        <label><input type="radio" name="done" id="d2" value="mid"><span>중급반 수료</span></label>
+      </div>
+    </fieldset>
+  </form>
+  <div id="checkResult" aria-live="polite"></div>
+  <div class="callout">지원은 학부모가 센터에 직접 내는 방식이 아닙니다. <b>소속 학교 담임 또는 담당 선생님</b>께 서류를 내고 학교장 추천을 받아야 합니다.</div>
+</section>
+
+<!-- 선발 안내 -->
+<section class="view" id="v-guide" aria-labelledby="h-guide">
+  <h1 id="h-guide">선발 안내</h1>
+  <p class="lead">김포교육지원청 관내 초·중학교 재학생 중 학교장 추천을 받은 학생이 지원할 수 있습니다.</p>
+
+  <div class="card">
+    <h2>과정별 모집 인원과 수업 날짜</h2>
+    <p class="lead">수업 시간 15:30–17:30 · 장소 사우초등학교</p>
+    <div class="tablebox">
+      <table>
+        <thead><tr><th>과정</th><th>대상 (2027 기준)</th><th>인원</th><th>수업 날짜 (2027년)</th><th>신청 요건</th></tr></thead>
+        <tbody>
+          <tr><td>초급 1학기 가반</td><td>초4</td><td class="n">15명</td><td rowspan="2" class="n">4/8, 4/22, 4/29, 5/6, 5/20</td><td rowspan="4">2027학년도 신규 신청자<br>4개 반 중 1개 반만 선택<br>1·2학기 복수 지원 불가</td></tr>
+          <tr><td>초급 1학기 나반</td><td>초5–6</td><td class="n">15명</td></tr>
+          <tr><td>초급 2학기 가반</td><td>초4</td><td class="n">15명</td><td rowspan="2" class="n">9/9, 9/30, 10/14, 10/28, 11/11</td></tr>
+          <tr><td>초급 2학기 나반</td><td>초5–6</td><td class="n">15명</td></tr>
+          <tr><td>중급 1·2반</td><td>초5–6</td><td class="n">반당 15명</td><td class="n">1학기 4/15, 4/29, 5/20, 6/3<br>2학기 9/23, 10/7, 10/21, 11/4</td><td>2026학년도 초급반 수료자</td></tr>
+          <tr><td>고급반</td><td>초5–6, 중1</td><td class="n">15명</td><td class="n">1학기 4/14, 4/28, 5/12, 5/26, 6/9, 6/23, 7/7<br>2학기 9/8, 9/22, 10/6, 10/20, 11/3, 11/17</td><td>2026학년도 중급반 수료자<br>2027학년도 중1은 수료 여부와 관계없이 직접 응시 가능</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="lead" style="font-size:14px">수업 날짜는 2027학년도 학사 일정과 센터 상황에 따라 바뀔 수 있습니다.</p>
+  </div>
+
+  <div class="card">
+    <h2>지원할 수 없는 경우</h2>
+    <ul class="plain">
+      <li>2027학년도에 김포 이외 지역으로 전학할 예정인 학생</li>
+      <li>사우초등학교까지 통학이 어렵거나 수업 이수가 어려울 것으로 예상되는 학생</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>제출 서류</h2>
+    <p>아래 서류를 작성해 <b>소속 학교 담임 또는 담당 선생님</b>께 냅니다. 학교가 12월 2일(수) 16:30까지 사우초로 공문을 보내야 접수됩니다.</p>
+    <ul class="plain">
+      <li>응시자 지원서 및 수험표 1부 (같은 사진 3×4cm 2매, 현재 모습을 알아볼 수 있는 사진)</li>
+      <li>학부모 동의서 1부</li>
+      <li>개인정보 수집 및 처리 동의서 1부</li>
+    </ul>
+    <div class="callout warn">학생과 보호자 서명이 꼭 필요합니다. 수험번호 칸은 비워 두세요. 서류가 빠지면 탈락할 수 있습니다.</div>
+    <p>학교장 직인은 학교 공문 결재로 대신하므로 지원서와 수험표에 따로 도장을 받지 않아도 됩니다. 양식은 사우초등학교 홈페이지 공지사항에 있습니다.</p>
+  </div>
+
+  <div class="card">
+    <h2>선발 고사 당일</h2>
+    <ul class="plain">
+      <li><b>일시</b> 2026년 12월 9일(수) 15:00까지 입실, 시험 15:15–16:15 (60분)</li>
+      <li><b>장소</b> 사우초등학교. 시험실은 12월 4일(금) 15:00 이후 센터 공지사항에서 확인</li>
+      <li><b>준비물</b> 필기도구(연필·지우개 등). 가져오지 않으면 따로 제공하지 않습니다.</li>
+      <li><b>수험표</b> 수험번호가 적힌 수험표는 당일 책상 위에 붙어 있습니다.</li>
+    </ul>
+    <div class="tablebox">
+      <table style="min-width:420px">
+        <thead><tr><th>평가 분야</th><th>배점</th><th>내용</th></tr></thead>
+        <tbody>
+          <tr><td>발명교육 참여 동기 작성</td><td class="n">20점</td><td>참여하고 싶은 이유를 직접 작성</td></tr>
+          <tr><td>창의력·발명표현력 검사</td><td class="n">80점</td><td>어휘 적용, 언어 유추, 도식화, 수리, 공간 지각, 추리</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>합격자 발표와 수업</h2>
+    <ul class="plain">
+      <li><b>발표</b> 2026년 12월 11일(금) 16:00 예정. 사우초등학교 홈페이지 공지사항에 올리고 소속 학교에도 공문으로 알립니다.</li>
+      <li><b>동점일 때</b> 참여 동기 점수, 검사 점수, 생년월일이 늦은 순으로 정합니다.</li>
+      <li><b>수업 내용</b> 발명과 창의성, 발명 프로젝트 학습, 발명 관련 대회 지도</li>
+      <li><b>통학</b> 센터 차량 지원은 없습니다. 안전한 통학 방법을 미리 정해 주세요.</li>
+      <li><b>기록</b> 이수 학생은 2027학년도 학생생활기록부에 활동 내역이 기재됩니다.</li>
+      <li>적합한 학생이 부족하면 정원을 다 채우지 않을 수 있고, 서류 내용이 사실과 다르면 합격이 취소될 수 있습니다.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="view" id="v-faq" aria-labelledby="h-faq">
+  <h1 id="h-faq">자주 묻는 질문</h1>
+  <div class="search">
+    <label for="q"><b>궁금한 낱말을 입력하세요</b></label>
+    <input id="q" type="search" placeholder="예: 준비물, 수험번호, 중학교, 전학" autocomplete="off">
+  </div>
+  <div class="chips" id="chips" role="group" aria-label="분류"></div>
+  <p id="faqCount" class="lead" role="status" style="font-size:14px"></p>
+  <div id="faqlist"></div>
+</section>
+
+<!-- 연락처 남기기 -->
+<section class="view" id="v-callback" aria-labelledby="h-callback">
+  <h1 id="h-callback">연락처 남기기</h1>
+  <p class="lead">수업 시간 등으로 전화 연결이 어렵습니다. 연락처와 용건을 남겨 주시면 확인 후 연락드리겠습니다. 남기기 전에 아래 내용을 먼저 확인해 주세요.</p>
+  <div class="card">
+    <h2>1. 먼저 확인해 주세요</h2>
+    <p>대부분의 문의는 이 사이트에서 바로 답을 찾을 수 있습니다.</p>
+    <ul class="plain">
+      <li><b>지원할 수 있는 반</b>이 궁금하면 <a href="#check">우리 아이 지원 반</a></li>
+      <li><b>서류, 시험, 수업 날짜</b>가 궁금하면 <a href="#guide">선발 안내</a></li>
+      <li><b>그 밖의 질문</b>은 <a href="#faq">자주 묻는 질문</a>에서 낱말로 검색</li>
+      <li><b>우리 아이 접수 여부</b>는 소속 학교 담당 선생님께 확인</li>
+      <li><b>수험번호와 시험실</b>은 12월 4일(금) 15:00 이후, <b>합격 여부</b>는 12월 11일(금) 16:00 예정으로 <a href="https://www.gpoe.kr/sawoo-e/na/ntt/selectNttList.do?bbsId=5832&mi=10381" target="_blank" rel="noopener">센터 공지사항 ↗</a>에서 확인</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h2>2. 그래도 해결되지 않았다면</h2>
+    <p>연락처와 용건을 남겨 주세요. 사이트에서 확인할 수 있는 내용은 따로 연락드리지 않을 수 있습니다.</p>
+    <label class="agree" for="checked"><input type="checkbox" id="checked"> <span>선발 안내와 자주 묻는 질문을 확인했습니다.</span></label>
+    <div id="formBox"></div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span><b>사우초등학교 발명교육센터</b> · 경기도 김포시 사우로 20</span>
+    <a href="https://www.gpoe.kr/sawoo-e/na/ntt/selectNttList.do?bbsId=5832&mi=10381" target="_blank" rel="noopener">센터 공식 공지 ↗</a>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // ---------- 화면 전환 ----------
+  var views=['home','check','guide','faq','callback'];
+  function show(){
+    var h=(location.hash||'#home').slice(1); if(views.indexOf(h)<0) h='home';
+    views.forEach(function(v){document.getElementById('v-'+v).classList.toggle('on',v===h)});
+    document.querySelectorAll('nav.menu a').forEach(function(a){
+      if(a.getAttribute('href')==='#'+h) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current');
+    });
+    window.scrollTo(0,0);
+  }
+  window.addEventListener('hashchange',show); show();
+
+  // ---------- 일정 (한국 시간 기준) ----------
+  function kst(y,m,d,hh,mm){return Date.UTC(y,m-1,d,(hh||0)-9,mm||0)}
+  var S=[
+    {t:'학교장 추천 (서류 접수)',d:'11.18.(수)–12.02.(수)',n:'',from:kst(2026,11,18),to:kst(2026,12,2,16,30)},
+    {t:'수험번호·시험실 안내',d:'12.04.(금)',n:'15:00 이후 센터 공지사항',from:kst(2026,12,4,15),to:kst(2026,12,9,15,15)},
+    {t:'선발 고사',d:'12.09.(수)',n:'15:00까지 입실, 15:15–16:15 시험',from:kst(2026,12,9,15,15),to:kst(2026,12,9,16,15)},
+    {t:'합격자 발표',d:'12.11.(금)',n:'16:00 예정, 사우초 홈페이지',from:kst(2026,12,11,16),to:kst(2026,12,31,23,59)}
+  ];
+  var now=Date.now();
+  function days(ts){return Math.ceil((ts-now)/86400000)}
+  var box=document.getElementById('steps');
+  S.forEach(function(s){
+    var st=now>s.to?'done':(now>=s.from?'cur':'next');
+    var el=document.createElement('div'); el.className='step '+(st==='next'?'':st);
+    el.innerHTML='<span class="pill">'+(st==='done'?'지남':st==='cur'?'진행 중':'예정')+'</span><h3></h3><span class="date"></span><span class="note"></span>';
+    el.querySelector('h3').textContent=s.t; el.querySelector('.date').textContent=s.d; el.querySelector('.note').textContent=s.n;
+    box.appendChild(el);
+  });
+
+  // ---------- 지원 반 확인 ----------
+  function decide(g,done){
+    var D1='4/8, 4/22, 4/29, 5/6, 5/20', D2='9/9, 9/30, 10/14, 10/28, 11/11';
+    if(g===3) return {ok:true,big:'초급반 · 아래 두 반 중 하나를 고릅니다',choices:[['초급 1학기 가반',D1],['초급 2학기 가반',D2]],why:'지금 초3인 학생은 초급반만 지원할 수 있습니다. 1학기와 2학기 중 한 학기만 고를 수 있고, 두 학기에 함께 지원할 수는 없습니다.',more:'학기당 수업 5회 · 반당 15명'};
+    if(g>=7) return {ok:false,big:'이번에는 지원할 수 있는 과정이 없습니다',why:'2027학년도 기준 초4–6과 중1까지 지원할 수 있습니다.'};
+    if(g===6) return {ok:true,big:'고급반',why:'2027학년도에 중학교 1학년이 되는 학생은 중급반 수료 여부와 관계없이 고급반에 지원합니다.',more:'수업 1학기 7회, 2학기 6회 · 모집 15명'};
+    if(done==='mid') return {ok:true,big:'고급반',why:'2026학년도 중급반 수료자는 고급반에 지원합니다.',more:'수업 1학기 7회, 2학기 6회 · 모집 15명'};
+    if(done==='basic') return {ok:true,big:'중급반',why:'2026학년도 초급반 수료자는 중급반에 지원합니다. 1반·2반 배정은 선발 후 정해집니다.',more:'수업 1학기 4회, 2학기 4회 · 반당 15명'};
+    return {ok:true,big:'초급반 · 아래 두 반 중 하나를 고릅니다',choices:[['초급 1학기 나반',D1],['초급 2학기 나반',D2]],why:'2027학년도 초5–6 신규 신청자는 초급반에 지원합니다. 1학기와 2학기 중 한 학기만 고를 수 있고, 두 학기에 함께 지원할 수는 없습니다.',more:'학기당 수업 5회 · 반당 15명'};
+  }
+  var form=document.getElementById('checkForm'), out=document.getElementById('checkResult');
+  function renderCheck(){
+    var g=form.querySelector('input[name=grade]:checked');
+    var only3=!!g&&g.value==='3';
+    document.getElementById('doneSet').disabled=only3;
+    document.getElementById('doneSet').style.opacity=only3?'.55':'';
+    document.getElementById('doneNote').hidden=!only3;
+    if(!g){out.innerHTML='';return;}
+    var r=decide(+g.value,form.querySelector('input[name=done]:checked').value);
+    var d=document.createElement('div'); d.className='result'+(r.ok?'':' no');
+    d.innerHTML='<span class="pill"></span><span class="big"></span><p></p>'+(r.more?'<p class="lead" style="font-size:14px"></p>':'')+(r.ok?'<p><a href="#guide">제출 서류와 수업 날짜 보기 →</a></p>':'');
+    d.querySelector('.pill').textContent=r.ok?'지원할 반':'안내';
+    d.querySelector('.big').textContent=r.big; d.querySelectorAll('p')[0].textContent=r.why;
+    if(r.more) d.querySelectorAll('p')[1].textContent=r.more;
+    if(r.choices){var g2=document.createElement('div');g2.className='grid';
+      r.choices.forEach(function(c){var x=document.createElement('div');x.className='choice';x.innerHTML='<b></b><span></span>';x.querySelector('b').textContent=c[0];x.querySelector('span').textContent='수업 '+c[1];g2.appendChild(x);});
+      d.insertBefore(g2,d.querySelectorAll('p')[0]);}
+    out.innerHTML=''; out.appendChild(d);
+  }
+  form.addEventListener('change',renderCheck); form.addEventListener('submit',function(e){e.preventDefault()});
+
+  // ---------- FAQ ----------
+  var F=[
+   ['선발 시험','선발 고사 날 시험을 보러 가지 못하면 어떻게 되나요?','선발 고사에 응시하지 못하면 탈락 처리됩니다. 별도의 시험 기회는 없으니 12월 9일(수) 15:00까지 꼭 입실해 주세요.','결시 불참 못 가면 아프면 재시험 추가 시험 기회 탈락 지각'],
+   ['지원 자격','아이가 지금 초등학교 3학년인데 지원할 수 있나요?','네. 2027학년도에 초4가 되므로 초급반에 지원할 수 있습니다. 초급 1학기 가반과 초급 2학기 가반 중 한 반을 고릅니다.','초3 3학년 4학년 자격'],
+   ['지원 자격','초급 1학기와 2학기에 모두 지원할 수 있나요?','아니요. 초급은 한 반만 고를 수 있고 1·2학기 복수 지원은 할 수 없습니다.','복수 중복 두 개 학기'],
+   ['지원 자격','내년에 중학교 1학년이 되는데 지원할 수 있나요?','네. 2027학년도 중1은 중급반 수료 여부와 관계없이 고급반에 직접 응시할 수 있습니다. 서류는 현재 소속 학교 선생님의 안내를 받아 제출합니다.','중학생 중학교 6학년 초6 고급'],
+   ['지원 자격','중급반과 고급반은 누가 지원하나요?','중급반은 2026학년도 초급반 수료자, 고급반은 2026학년도 중급반 수료자가 대상입니다. 처음 지원하는 초등학생은 초급반에 지원합니다.','수료 중급 고급 요건'],
+   ['지원 자격','김포 밖으로 전학 갈 예정이면 지원할 수 있나요?','2027학년도에 김포 이외 지역으로 전학할 예정이면 응시가 제한됩니다. 김포교육지원청 관내 초·중학교 재학생이어야 합니다.','전학 이사 타지역 관내'],
+   ['선발 일정','접수 기간과 마감은 언제인가요?','2026년 11월 18일(수)부터 12월 2일(수) 16:30까지입니다. 이 시각은 학교 공문이 사우초에 도착해야 하는 기준이므로, 학교에 내는 날짜는 소속 학교 안내를 따라 주세요.','접수 마감 기간 언제 신청'],
+   ['선발 일정','시험 날짜와 입실 시간은 언제인가요?','2026년 12월 9일(수) 사우초등학교에서 봅니다. 15:00까지 입실하고 시험은 15:15–16:15(60분)입니다.','시험 고사 날짜 입실 시간'],
+   ['선발 일정','합격자 발표는 언제, 어디에서 확인하나요?','2026년 12월 11일(금) 16:00 예정입니다. 사우초등학교 홈페이지 공지사항에 올리고 소속 학교에도 공문으로 알립니다.','합격 발표 결과'],
+   ['서류 제출','서류는 어디에 내나요?','센터가 아니라 소속 학교 담임 또는 담당 선생님께 냅니다. 학교에서 추천 명단과 함께 사우초로 공문을 보냅니다.','제출 어디 접수 방법 학교'],
+   ['서류 제출','어떤 서류가 필요한가요?','지원서 및 수험표 1부(같은 사진 3×4cm 2매), 학부모 동의서 1부, 개인정보 수집 및 처리 동의서 1부입니다. 학생과 보호자 서명이 필요하고 수험번호 칸은 비워 둡니다.','서류 사진 동의서 지원서 양식'],
+   ['서류 제출','지원서에 학교장 직인을 받아야 하나요?','아니요. 학교장 직인은 학교 공문 결재로 대신하므로 따로 받지 않아도 됩니다.','직인 도장 날인 추천'],
+   ['서류 제출','우리 아이 접수가 됐는지 어디서 확인하나요?','학생별 접수 여부는 소속 학교 담당 선생님께 확인해 주세요. 센터에서는 개별 확인이 어렵습니다.','접수 확인 여부 됐는지'],
+   ['선발 시험','수험번호와 시험실은 어디에서 확인하나요?','2026년 12월 4일(금) 15:00 이후 사우초등학교 발명교육센터 공지사항에서 확인할 수 있습니다.','수험번호 시험실 교실 고사장'],
+   ['선발 시험','시험 준비물은 무엇인가요?','필기도구(연필·지우개 등)입니다. 가져오지 않으면 따로 제공하지 않습니다. 수험표는 당일 책상 위에 붙어 있습니다.','준비물 연필 필기도구 수험표'],
+   ['선발 시험','시험은 무엇을 평가하나요?','참여 동기 작성 20점과 창의력·발명표현력 검사 80점, 총 100점입니다. 검사는 어휘 적용, 언어 유추, 도식화, 수리, 공간 지각, 추리 능력을 다룹니다.','배점 평가 문제 점수 과목'],
+   ['선발 시험','동점이면 어떻게 정하나요?','참여 동기 점수가 높은 순, 검사 점수가 높은 순, 생년월일이 늦은 순으로 정합니다.','동점 순위'],
+   ['수업 운영','수업은 언제, 어디에서 하나요?','사우초등학교에서 15:30–17:30에 합니다. 과정별 날짜는 선발 안내의 표에서 확인할 수 있습니다.','수업 시간 날짜 장소 요일'],
+   ['수업 운영','과정별로 몇 명을 뽑나요?','초급 4개 반 각 15명(60명), 중급 2개 반 각 15명(30명), 고급 15명으로 모두 105명입니다. 적합한 학생이 부족하면 정원을 다 채우지 않을 수 있습니다.','정원 인원 몇 명 모집'],
+   ['수업 운영','통학 차량이 있나요?','센터 차량 지원은 없습니다. 선발되면 안전한 통학 방법을 미리 정해 주세요.','차량 버스 통학 셔틀'],
+   ['수업 운영','생활기록부에 기재되나요?','네. 이수 학생은 2027학년도 학생생활기록부에 활동 내역이 기재됩니다.','생기부 생활기록부 기록'],
+   ['기타 문의','센터에 전화로 문의할 수 있나요?','수업 시간 등으로 전화 문의는 연결이 어렵습니다. 이 사이트에서 먼저 확인해 주시고, 답을 찾지 못하면 "연락처 남기기"에 연락처와 용건을 남겨 주세요. 확인 후 연락드립니다.','전화 연락처 번호 문의 시간']
+  ];
+  var cats=['전체'].concat(F.map(function(f){return f[0]}).filter(function(c,i,a){return a.indexOf(c)===i}));
+  var cur='전체', chips=document.getElementById('chips'), list=document.getElementById('faqlist'), q=document.getElementById('q'), cnt=document.getElementById('faqCount');
+  cats.forEach(function(c){
+    var b=document.createElement('button'); b.type='button'; b.className='chip'; b.textContent=c; b.setAttribute('aria-pressed',c===cur);
+    b.addEventListener('click',function(){cur=c; chips.querySelectorAll('.chip').forEach(function(x){x.setAttribute('aria-pressed',x===b)}); renderFaq();});
+    chips.appendChild(b);
+  });
+  function renderFaq(){
+    var words=q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    var hit=F.filter(function(f){
+      if(cur!=='전체'&&f[0]!==cur) return false;
+      var hay=(f[1]+' '+f[2]+' '+f[3]).toLowerCase();
+      return words.every(function(w){return hay.indexOf(w)>=0});
+    });
+    list.innerHTML='';
+    hit.forEach(function(f){
+      var d=document.createElement('article'); d.className='qa';
+      d.innerHTML='<span class="cat"></span><h3></h3><p></p>';
+      d.querySelector('.cat').textContent=f[0]; d.querySelector('h3').textContent=f[1]; d.querySelector('p').textContent=f[2];
+      list.appendChild(d);
+    });
+    cnt.textContent=hit.length?('질문 '+hit.length+'개'):'맞는 질문이 없습니다. 낱말을 줄이거나 바꿔 보세요. 그래도 없으면 "연락처 남기기"를 이용해 주세요.';
+  }
+  q.addEventListener('input',renderFaq); renderFaq();
+
+  // ---------- 연락처 남기기 ----------
+  // 접수 양식(예: 구글 설문) 주소를 아래에 넣으면 버튼이 나타납니다.
+  var FORM_URL='https://forms.gle/se4AaWtjKaWre2po7';
+  var fb=document.getElementById('formBox'), ck=document.getElementById('checked');
+  if(FORM_URL){
+    var a=document.createElement('a'); a.className='btn primary'; a.href=FORM_URL; a.target='_blank'; a.rel='noopener'; a.textContent='연락처와 용건 남기기 ↗';
+    a.style.alignSelf='flex-start'; a.setAttribute('aria-disabled','true'); fb.appendChild(a);
+    ck.addEventListener('change',function(){a.setAttribute('aria-disabled',ck.checked?'false':'true')});
+  }else{
+    fb.innerHTML='<div class="callout warn">연락처 남기기 양식을 준비 중입니다.</div>';
+  }
+})();
+</script>
+</body>
+</html>
